@@ -1,0 +1,46 @@
+<div class="product-list">
+  <h2>Lista de Productos</h2>
+
+  <div *ngIf="loading" class="loading">Cargando productos...</div>
+
+  <div *ngIf="!loading && products.length === 0" class="empty">
+    No hay productos registrados.
+  </div>
+
+  <div class="products-grid">
+    <div *ngFor="let product of products" class="product-card card">
+      <div class="product-image">
+        <img 
+          *ngIf="product.imageUrl" 
+          [src]="getImageUrl(product.imageUrl)" 
+          [alt]="product.name"
+        >
+        <div *ngIf="!product.imageUrl" class="no-image">Sin imagen</div>
+      </div>
+      
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description || 'Sin descripción' }}</p>
+        <div class="product-details">
+          <span class="price">${{ product.price }}</span>
+          <span class="stock">Stock: {{ product.stock }}</span>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        <button 
+          [routerLink]="['/products/edit', product.id]" 
+          class="secondary"
+        >
+          Editar
+        </button>
+        <button 
+          (click)="deleteProduct(product.id!)" 
+          class="danger"
+        >
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
